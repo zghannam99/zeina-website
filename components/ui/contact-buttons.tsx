@@ -9,11 +9,10 @@ import { cn } from "@/lib/utils";
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/zeina-ghannam/";
 const EMAIL = "zoozooz89@hotmail.com";
-/** Lowercase and hyphenated, like the CV already in public/. The file arrived
- *  as "Zeina-Ghannam-CV HP.docx.pdf" — a space needs escaping in a URL and the
- *  capitals only resolve on a case-insensitive filesystem, which is how the
- *  gallery images ended up 404ing in production. */
-const CV_URL = "/zeina-ghannam-cv-hp.pdf";
+/** The same CV the Experience page offers — one file, so the two can't drift
+ *  apart. Lowercase and hyphenated: a space needs escaping in a URL and capitals
+ *  only resolve on a case-insensitive filesystem. */
+const CV_URL = "/zeina-ghannam-cv.pdf";
 
 /** The pill shape and the padding swap that slides the badge across on hover. */
 const PILL =
