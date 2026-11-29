@@ -121,8 +121,8 @@ function Dashes({ items }: { items: React.ReactNode[] }) {
   );
 }
 
-/** The v2 analytics events, in the order a visit tends to produce them. */
-const V2_EVENTS = [
+/** The v4 analytics events, in the order a visit tends to produce them. */
+const V4_EVENTS = [
   "Screen Viewed",
   "Search",
   "Couldn't Find",
@@ -156,12 +156,12 @@ const DATA: TimelineEntry[] = [
               body: "Product: problem definition, scoping, feature design, build, instrumentation.",
             },
             {
-              label: "Timeline",
-              body: "v1 built on Glide and measured. v2 rebuilt on Lovable, 19–26 November 2026.",
+              label: "Versions",
+              body: "Earlier versions built and measured on Glide. Version 4 rebuilt from scratch on Lovable.",
             },
             {
               label: "Result so far",
-              body: "90.9% purchase avoidance in v1's first three weeks. v2 tracking went live on 26 November.",
+              body: "90.9% purchase avoidance in the Glide version's first three weeks. Tracking for v4 is now live.",
             },
           ].map(({ label, body }) => (
             <div key={label} className="flex flex-col gap-1.5 border-t border-[#e7ded2] pt-4">
@@ -214,6 +214,14 @@ const DATA: TimelineEntry[] = [
               active ingredient was in the cabinet already
             </p>
           </Numbered>
+        </div>
+
+        <div className="flex flex-col gap-3 pt-2">
+          <p className={EYEBROW}>What I found first</p>
+          <p className={P}>
+            Before starting, I found that we had many duplicates of the same medicines
+            &mdash; and that many of them had expired but were still in the cupboard.
+          </p>
         </div>
 
         <div className="flex flex-col gap-3 pt-2">
@@ -277,11 +285,11 @@ const DATA: TimelineEntry[] = [
     ),
   },
   {
-    title: "Build v1",
+    title: "Build on Glide",
     content: (
       <div className="flex max-w-[680px] flex-col gap-12">
         <div className="flex flex-col gap-6">
-          <Stage n="03" label="The Glide MVP" />
+          <Stage n="03" label="The earlier versions, on Glide" />
           <p className={LEDE}>
             Two screens, each mapped to one of the two moments where the problem actually
             is: <span className="font-medium">at home</span> and{" "}
@@ -361,11 +369,11 @@ const DATA: TimelineEntry[] = [
     ),
   },
   {
-    title: "Measure v1",
+    title: "Measure on Glide",
     content: (
       <div className="flex max-w-[680px] flex-col gap-10">
         <div className="flex flex-col gap-4">
-          <Stage n="04" label="Instrumenting the MVP" />
+          <Stage n="04" label="Instrumenting the Glide version" />
           <p className={P}>
             Glide only emits analytics events from actions a user actively triggers
             &mdash; a button tap, an item tap, a form submission. It does not fire events
@@ -427,7 +435,7 @@ const DATA: TimelineEntry[] = [
             />
             <figcaption className="flex flex-col gap-1">
               <span className={NOTE}>
-                The v1 Mixpanel dashboard &mdash; North Star, inventory freshness, and the
+                The Glide-era Mixpanel dashboard &mdash; North Star, inventory freshness, and the
                 funnel report.
               </span>
               <a
@@ -486,7 +494,7 @@ const DATA: TimelineEntry[] = [
       <div className="flex max-w-[680px] flex-col gap-8">
         <Stage n="05" label="Why I rebuilt it" />
         <p className={LEDE}>
-          v1 worked. But the numbers and the cuts pointed at the same ceiling: the
+          The Glide version worked. But the numbers and the cuts pointed at the same ceiling: the
           platform, not the people using it.
         </p>
         <div className="flex flex-col">
@@ -517,58 +525,58 @@ const DATA: TimelineEntry[] = [
               &ldquo;Couldn&rsquo;t find it&rdquo; went nowhere.
             </p>
             <p className={P}>
-              A failed search is a signal that something needs buying, and v1 had no path
+              A failed search is a signal that something needs buying, and the Glide version had no path
               from that signal to the pharmacy.
             </p>
           </Numbered>
         </div>
         <p className={PULL}>
           So I rebuilt it from scratch on Lovable rather than upgrading Glide &mdash; with
-          one goal above the rest: less manual entry than v1.
+          one goal above the rest: less manual entry than before.
         </p>
       </div>
     ),
   },
   {
-    title: "Build v2",
+    title: "Build v4",
     content: (
       <div className="flex max-w-[680px] flex-col gap-12">
         <div className="flex flex-col gap-6">
-          <Stage n="06" label="The Lovable rebuild" />
+          <Stage n="06" label="Version 4, rebuilt on Lovable" />
           <p className={LEDE}>
-            Built in one week as a series of small, scoped changes, each shipped with
-            tests. Every v2 feature traces back to something v1 taught me.
+            Rebuilt from scratch as a series of small, scoped changes, each shipped with
+            tests. Every v4 feature traces back to something the Glide versions taught me.
           </p>
           <div className="flex flex-col border-t border-[#e7ded2]">
             <Feature
               name="+ Add: scan, photograph, or type"
               does="Scan the barcode, take one photo of the box, or type with live suggestions. Matches come from our cabinet first, then a lookup-only catalogue of 27,617 Egyptian medicines, and pre-fill the form."
-              why="v1 lesson: manual entry decays the cabinet."
+              why="Glide lesson: manual entry decays the cabinet."
             />
             <Feature
               name="Barcodes that earn trust"
               does="Barcodes pre-filled from open data stay 'unconfirmed' until a family member confirms them. A photo of the box is the fallback when a barcode won't read."
-              why="v1 lesson: phone cameras and pharmaceutical barcodes aren't reliable on their own."
+              why="Glide lesson: phone cameras and pharmaceutical barcodes aren't reliable on their own."
             />
             <Feature
               name="Prescription reading"
               does="Photograph a prescription — printed or handwritten, Arabic or English — and one call to the cheapest vision model reads it. Capped at 10 scans per person per day."
-              why="v1 lesson: OCR was cut on cost."
+              why="Glide lesson: OCR was cut on cost."
             />
             <Feature
               name="Cabinet matching"
               does="Each medicine on the prescription comes back as: we have it, possible replacement (same active ingredient), similar use, expired or empty, or not in the cabinet. Matching runs in my own tested code; the cabinet list is never sent to the AI."
-              why="v1 lesson: Glide couldn't support the logic."
+              why="Glide lesson: Glide couldn't support the logic."
             />
             <Feature
               name="Prices on every medicine"
               does="Price is required when a medicine is added, so savings can be counted per dose."
-              why="v1 lesson: the North Star weighted every medicine equally."
+              why="Glide lesson: the North Star weighted every medicine equally."
             />
             <Feature
               name="Shared shopping list"
               does="One live list for the household. Expired, run-out and couldn't-find medicines are added automatically. 'Send to pharmacy' opens WhatsApp with the order written out and marks those items as ordered."
-              why="v1 lesson: a failed search had nowhere to go."
+              why="Glide lesson: a failed search had nowhere to go."
             />
           </div>
           <p className={NOTE}>
@@ -578,8 +586,15 @@ const DATA: TimelineEntry[] = [
           </p>
         </div>
 
-        {/* v2 screen recordings go here, stacked like the v1 ones:
-            <PhoneFrame src="/find-my-meds/v2-add.mp4" caption="Adding a box by barcode" /> */}
+        {/* Stacked like the Glide recordings above, one playing at a time. */}
+        <div className="flex flex-col items-start gap-10">
+          <PhoneFrame src="/find-my-meds/v4-find.mp4" caption="Searching the cabinet" />
+          <PhoneFrame src="/find-my-meds/v4-scan.mp4" caption="Adding a box by barcode" />
+          <PhoneFrame
+            src="/find-my-meds/v4-shopping-list.mp4"
+            caption="Shared shopping list, sent to the pharmacy"
+          />
+        </div>
 
         <div className="flex flex-col gap-7">
           <p className={EYEBROW}>Tradeoffs this time</p>
@@ -600,17 +615,17 @@ const DATA: TimelineEntry[] = [
     ),
   },
   {
-    title: "Measure v2",
+    title: "Measure v4",
     content: (
       <div className="flex max-w-[680px] flex-col gap-10">
         <div className="flex flex-col gap-4">
           <Stage n="07" label="Launch and measurement" />
           <p className={P}>
-            Owning the code removed v1&rsquo;s tap-only limit. Ten events now cover the
+            Owning the code removed Glide&rsquo;s tap-only limit. Ten events now cover the
             whole loop &mdash; search, find, add, prescription, re-order:
           </p>
           <ul className="flex flex-wrap gap-2">
-            {V2_EVENTS.map((event) => (
+            {V4_EVENTS.map((event) => (
               <li
                 key={event}
                 className="rounded-md border border-[#e7ded2] px-3 py-1.5 text-[13px] text-[#2b2622]"
@@ -627,8 +642,8 @@ const DATA: TimelineEntry[] = [
             <span className="font-medium">
               Box price &times; amount taken &divide; box size.
             </span>{" "}
-            This answers v1&rsquo;s second limitation. The first version counted the full
-            box price on every dose; I caught it in review and fixed it before any numbers
+            This answers the Glide version&rsquo;s second limitation. My first
+            implementation counted the full box price on every dose; I caught it in review and fixed it before any numbers
             were reported.
           </p>
         </div>
@@ -636,8 +651,8 @@ const DATA: TimelineEntry[] = [
         <div className="flex flex-col gap-4">
           <p className={EYEBROW}>Results</p>
           <p className={P}>
-            v2 tracking went live on 26 November 2026. Results, and a comparison with
-            v1&rsquo;s baseline, will be added here after the first few weeks.
+            Tracking for v4 has just gone live. Results, and a comparison with the Glide
+            baseline, will be added here once there is enough data to compare.
           </p>
         </div>
 
