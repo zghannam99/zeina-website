@@ -108,7 +108,6 @@ const DATA: TimelineEntry[] = [
     title: "The result",
     content: (
       <div className="flex max-w-[680px] flex-col gap-6">
-        <p className={LEDE}>So far, it&rsquo;s working.</p>
         <p className={P}>
           In the first three weeks of tracking, the household logged avoided purchases
           across 10 different medicines, and bought only 1 new medicine it didn&rsquo;t
