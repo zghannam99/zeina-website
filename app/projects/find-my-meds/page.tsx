@@ -377,6 +377,21 @@ const DATA: TimelineEntry[] = [
         <div className="flex flex-col items-start gap-10">
           <PhoneFrame src="/find-my-meds/v4-find.mp4" caption="Searching the cabinet" />
           <PhoneFrame src="/find-my-meds/v4-scan.mp4" caption="Adding a box by barcode" />
+          <div className="flex flex-col gap-4">
+            <PhoneFrame
+              src="/find-my-meds/v4-prescriptions.mp4"
+              caption="Checking a prescription against the cabinet"
+            />
+            <p className={`max-w-[520px] ${NOTE}`}>
+              <span className="font-medium text-[#2b2622]">
+                Replacements are suggestions, not medical advice.
+              </span>{" "}
+              The screen is meant to be used in the doctor&rsquo;s office, before buying
+              anything: it shows what&rsquo;s already at home so the user can ask the
+              licensed doctor, there and then, whether it can be used instead. The app
+              shows the same warning at the top of the results.
+            </p>
+          </div>
           <PhoneFrame
             src="/find-my-meds/v4-shopping-list.mp4"
             caption="Shared shopping list, sent to the pharmacy"
@@ -403,7 +418,7 @@ const DATA: TimelineEntry[] = [
             />
             <Feature
               name="Cabinet matching"
-              does="Each medicine on the prescription comes back as: we have it, possible replacement (same active ingredient), similar use, expired or empty, or not in the cabinet. Matching runs in my own tested code; the cabinet list is never sent to the AI."
+              does="Each medicine on the prescription comes back as: we have it, possible replacement (same active ingredient), similar use, expired or empty, or not in the cabinet. Replacements are only suggestions to raise with the doctor before buying. Matching runs in my own tested code; the cabinet list is never sent to the AI."
               why="Glide lesson: Glide couldn't support the logic."
             />
             <Feature
